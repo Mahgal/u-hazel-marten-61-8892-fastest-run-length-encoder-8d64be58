@@ -3,7 +3,7 @@
 Draft: a plain per-letter loop appending (letter, count) pairs to a
 list. Correct, but on lines where almost every run has length 1 it
 does Python-level work for every letter.
-Revision: sample the first 8 KiB. If repeats are rare (<20%), expand
+Revision (second pass, after timing): sample the first 8 KiB. If repeats are rare (<20%), expand
 in C instead: interleave the line with b"1" via bytearray slice
 assignment, then repair only the runs longer than 1, which a single
 regex finds. If repeats are common, a tight bytearray loop wins

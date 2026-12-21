@@ -1,17 +1,18 @@
 """Fastest Run-Length Encoder.
 
-Draft: a plain per-letter loop appending (letter, count) pairs to a
-list. Correct, but on lines where almost every run has length 1 it
-does Python-level work for every letter.
-Revision (second pass, after timing): sample the first 8 KiB. If repeats are rare (<20%), expand
-in C instead: interleave the line with b"1" via bytearray slice
-assignment, then repair only the runs longer than 1, which a single
-regex finds. If repeats are common, a tight bytearray loop wins
-because the repair list would be huge. A single-run line (the
-900,000-letter case) is caught by a C-level count first. Locally
-timed on alternating / alphabet / two-letter / 26-letter / long-run
-lines, this hybrid beat loop, groupby, finditer and re.sub variants
-on every shape. Deterministic: output depends only on input bytes.
+Draft: a plain per-letter loop appending (letter, count) pairs to
+a list. Correct, but on lines where almost every run has length 1
+it does Python-level work for every letter.
+Revision (second pass, after timing): sample the first 8 KiB. If repeats are rare (<20%),
+expand in C instead: interleave the line with b"1" via bytearray
+slice assignment, then repair only the runs longer than 1, which
+a single regex finds. If repeats are common, a tight bytearray
+loop wins because the repair list would be huge. A single-run
+line (the 900,000-letter case) is caught by a C-level count
+first. Locally timed on alternating / alphabet / two-letter /
+26-letter / long-run lines, this hybrid beat loop, groupby,
+finditer and re.sub variants on every shape. Deterministic:
+output depends only on input bytes.
 """
 
 import os
